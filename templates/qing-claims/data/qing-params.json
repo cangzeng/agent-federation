@@ -1,0 +1,8 @@
+{
+  "schema_version": "qing-params/v1",
+  "status": "TEMPLATE_NOT_ACTIVE",
+  "delta_days": 7,
+  "grade_jump_rules": "upgrade requires new evidence hash and delay bar; exact transitions by amendment",
+  "genesis_policy": "UNMEASURED",
+  "note": "Template only. Ratios and thresholds in this repository are not validated empirical constants."
+}

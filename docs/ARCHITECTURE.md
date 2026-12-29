@@ -1,5 +1,7 @@
 # AGENT 联邦设计边界（v0.1）
 
+> 完整模型（四层逻辑、三条轴、失败模式与 `qing-claims` 蓝图）见 `docs/FEDERATION-MODEL.md` 与 `docs/QING-REFERENCE-BOOK.md`；本文件只列母仓边界。
+
 ## 目标
 
 让多个互不信任的独立自登记册能够互相引用、并列存在、把分歧登记成对象，而不需要一本中央账本、也不需要全局语义一致。

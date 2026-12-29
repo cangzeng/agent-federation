@@ -12,7 +12,17 @@ Each book owns its own rows, hash chain, keys, and governance. The hub can be ab
 
 ## Status
 
-**DRAFT v0.1 — 2026-12-29.** No member books are registered yet. All federation-level counts and rates are **UNMEASURED**. The first reference book (`qing-claims`) is a separate repository under this organization; this hub does not create or modify it.
+**DRAFT v0.1 — 2026-12-29.** No member books are registered yet. All federation-level counts and rates are **UNMEASURED**. The first reference book (`qing-claims`) is a separate repository under this organization; its blueprint and templates are stored here, but this hub does not create or modify that book.
+
+## Repository map
+
+- `docs/FEDERATION-MODEL.md` — full federation model: attribution, three axes, layered registrars, obstruction-as-object, failure modes and honesty boundaries.
+- `docs/QING-REFERENCE-BOOK.md` — blueprint for the separate `qing-claims` self-registration book: five-line constitution, row schema, checkers, phases and governance.
+- `templates/qing-claims/` — copyable constitution, README and params template for that separate book.
+- `schema/qing-row.schema.json` — blueprint row schema for `qing-claims`; not validated or stored by this hub.
+- `schema/book.schema.json`, `schema/bridge.schema.json`, `schema/obstruction.schema.json` — hub data schemas.
+- `data/books.jsonl`, `data/bridges.jsonl`, `data/obstructions.jsonl` — append-only hub data (empty at v0.1).
+- `tools/`, `tests/` — shape/reference checkers and poison tests.
 
 ## What this is not
 

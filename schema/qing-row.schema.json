@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cangzeng/agent-federation/schema/qing-row.schema.json",
+  "title": "qing-claims self-registration row (template)",
+  "description": "Blueprint schema for the separate qing-claims reference book. This hub does not validate or store qing-claims rows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "row_id",
+    "claim",
+    "evidence_grade",
+    "conditional_depth",
+    "external_anchor",
+    "falsification_window",
+    "readings",
+    "status",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "aml-qing-row/v1"
+    },
+    "row_id": {
+      "type": "string",
+      "pattern": "^QING-[0-9]{4}-[0-9]{4}$"
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "series", "source_doc"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "series": {"type": "string", "minLength": 1},
+        "source_doc": {"type": "string", "minLength": 1}
+      }
+    },
+    "evidence_grade": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Series-level default is allowed at genesis (e.g. FRAMEWORK_ANALYSIS or OPEN_PROBLEM); upgrades need the delay bar."
+    },
+    "conditional_depth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["needs", "missing_lemma"],
+      "properties": {
+        "needs": {"type": "array", "items": {"type": "string"}},
+        "missing_lemma": {"type": ["string", "null"]}
+      }
+    },
+    "external_anchor": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "ref"],
+        "properties": {
+          "type": {
+            "enum": ["literature", "public_artifact_sha256", "cangzeng_receipt", "none_declared"]
+          },
+          "ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "falsification_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expires_at", "refresh_rule"],
+      "properties": {
+        "expires_at": {"type": "string", "format": "date"},
+        "refresh_rule": {"type": "string", "minLength": 1}
+      }
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "lineage", "inherits", "calibration"],
+        "properties": {
+          "value": {"type": "string"},
+          "lineage": {"type": "string"},
+          "inherits": {"type": "boolean"},
+          "calibration": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "status": {
+      "enum": ["REGISTERED", "SUSPENDED", "UPGRADED", "WITHDRAWN"]
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "at"],
+        "properties": {
+          "type": {"type": "string", "minLength": 1},
+          "at": {"type": "string", "format": "date-time"},
+          "evidence_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}
