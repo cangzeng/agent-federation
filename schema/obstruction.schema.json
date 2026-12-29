@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cangzeng/agent-federation/schema/obstruction.schema.json",
+  "title": "AGENT Federation Semantic Obstruction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "obstruction_id",
+    "kind",
+    "books",
+    "claims",
+    "witness_hash",
+    "witness_url",
+    "description",
+    "status",
+    "observed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent-federation-obstruction/v0.1"
+    },
+    "obstruction_id": {
+      "type": "string",
+      "pattern": "^OBS-[A-Z0-9][A-Z0-9-]{3,40}$"
+    },
+    "kind": {
+      "enum": ["SEMANTIC_DIVERGENCE", "GLUING_OBSTRUCTION"]
+    },
+    "books": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["book_id", "row_id"],
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+          },
+          "row_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "witness_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "witness_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "status": {
+      "const": "REGISTERED"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

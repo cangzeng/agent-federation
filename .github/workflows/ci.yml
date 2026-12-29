@@ -1,0 +1,36 @@
+name: federation-checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run shape and reference checks
+        run: python tools/check_all.py
+      - name: Run poison tests
+        run: python -m unittest discover -s tests -v
+      - name: Check append-only data files
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "initial push: append-only check skipped"
+          else
+            python tools/append_only_check.py --base "$BASE"
+          fi

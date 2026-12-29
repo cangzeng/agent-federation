@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cangzeng/agent-federation/schema/bridge.schema.json",
+  "title": "AGENT Federation Bridge Anchor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bridge_id",
+    "from_book",
+    "from_row",
+    "to_book",
+    "to_row",
+    "relation",
+    "evidence_hash",
+    "evidence_url",
+    "observed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent-federation-bridge/v0.1"
+    },
+    "bridge_id": {
+      "type": "string",
+      "pattern": "^BRG-[A-Z0-9][A-Z0-9-]{3,40}$"
+    },
+    "from_book": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "from_row": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "to_book": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "to_row": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "relation": {
+      "enum": ["ANCHOR", "CITATION", "DISPUTES", "WITNESSES"]
+    },
+    "evidence_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the referenced evidence artifact; the hub checks shape, not remote availability."
+    },
+    "evidence_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
