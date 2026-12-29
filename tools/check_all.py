@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bridge_anchor_check import check_bridges  # noqa: E402
 from common import load_jsonl  # noqa: E402
+from court_conflict_check import check_conflicts  # noqa: E402
 from court_ruling_check import check_rulings  # noqa: E402
 from court_seat_check import check_seats  # noqa: E402
 from court_shard_check import check_shards  # noqa: E402
@@ -43,6 +44,7 @@ def main() -> int:
     rulings, errs = load_jsonl(ROOT / "court" / "rulings.jsonl")
     errors.extend(errs)
     errors.extend(check_rulings(rulings))
+    errors.extend(check_conflicts(seats, rulings))
     config = json.loads((ROOT / "court" / "config.json").read_text(encoding="utf-8"))
     shards, errs = load_jsonl(ROOT / "court" / "shards.jsonl")
     errors.extend(errs)

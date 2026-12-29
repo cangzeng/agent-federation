@@ -22,10 +22,10 @@ Each book owns its own rows, hash chain, keys, and governance. The hub can be ab
 - `schema/qing-row.schema.json` — blueprint row schema for `qing-claims`; not validated or stored by this hub.
 - `schema/book.schema.json`, `schema/bridge.schema.json`, `schema/obstruction.schema.json` — hub data schemas.
 - `data/books.jsonl`, `data/bridges.jsonl`, `data/obstructions.jsonl` — append-only hub data (`books=1`, bridges/obstructions empty at v0.1).
-- `court/` — dormant layered-registrar track: `config.json`, `shards.jsonl` (deterministic routing), `seats.jsonl`, `rulings.jsonl`, `RECRUITMENT.md`; no ratio or threshold is active.
+- `court/` — dormant layered-registrar track: `config.json`, `shards.jsonl` (deterministic routing), `seats.jsonl`, `rulings.jsonl`, `PROTOCOL.md` (no-dialogue interaction protocol), `RECRUITMENT.md`; no ratio or threshold is active.
 - `tools/gluing_check.py` — finite Čech H¹(Z/2) computation on a triple cover: explicit `z2_transition` on three pairwise bridges, checks the 2-coboundary is nonzero; trivial cocycles are rejected.
 - `tools/sybil_cluster_watch.py` — advisory, `UNMEASURED` cluster heuristic; never changes book status or credit.
-- `tools/court_seat_check.py`, `tools/court_ruling_check.py`, `tools/court_shard_check.py` — dormant seat heartbeat, cross-layer non-laundering, and deterministic shard-route checks.
+- `tools/court_seat_check.py`, `tools/court_ruling_check.py`, `tools/court_shard_check.py`, `tools/court_conflict_check.py` — dormant seat heartbeat, cross-layer non-laundering, deterministic shard-route, and duplicate/contested/misapplied conflict checks.
 - `tools/`, `tests/` — shape/reference checkers and poison tests.
 
 ## What this is not
