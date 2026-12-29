@@ -31,8 +31,16 @@ def book(book_id: str, owner: str | None = None) -> dict:
     }
 
 
-def bridge(bid: str, a: str, ar: str, b: str, br: str, relation: str = "CITATION") -> dict:
-    return {
+def bridge(
+    bid: str,
+    a: str,
+    ar: str,
+    b: str,
+    br: str,
+    relation: str = "CITATION",
+    z2_transition: int | None = 0,
+) -> dict:
+    rec = {
         "schema_version": "agent-federation-bridge/v0.1",
         "bridge_id": bid,
         "from_book": a,
@@ -44,6 +52,9 @@ def bridge(bid: str, a: str, ar: str, b: str, br: str, relation: str = "CITATION
         "evidence_url": "https://example.org/evidence.json",
         "observed_at": "2026-12-29T00:00:00Z",
     }
+    if z2_transition is not None:
+        rec["z2_transition"] = z2_transition
+    return rec
 
 
 def gluing_obs(obs_id: str = "OBS-0001") -> dict:
@@ -69,20 +80,40 @@ class GluingTests(unittest.TestCase):
     def setUp(self) -> None:
         self.books = [book("book-a"), book("book-b"), book("book-c")]
         self.bridges = [
-            bridge("BRG-0001", "book-a", "R1", "book-b", "R2"),
-            bridge("BRG-0002", "book-b", "R2", "book-c", "R3"),
-            bridge("BRG-0003", "book-a", "R1", "book-c", "R3"),
+            bridge("BRG-0001", "book-a", "R1", "book-b", "R2", z2_transition=1),
+            bridge("BRG-0002", "book-b", "R2", "book-c", "R3", z2_transition=0),
+            bridge("BRG-0003", "book-a", "R1", "book-c", "R3", z2_transition=0),
         ]
 
-    def test_complete_triple_acknowledged(self) -> None:
+    def test_nonzero_cech_class_acknowledged(self) -> None:
+        # 1 + 0 + 0 = 1 mod 2 -> nonzero class in H^1 of the triple cover
         errors, ack = check_gluing(self.books, self.bridges, [gluing_obs()])
         self.assertEqual(errors, [])
         self.assertEqual(ack, ["OBS-0001"])
+
+    def test_trivial_coboundary_rejected(self) -> None:
+        # all-zero transitions -> coboundary 0 -> no obstruction class
+        bridges = [
+            bridge("BRG-0001", "book-a", "R1", "book-b", "R2", z2_transition=0),
+            bridge("BRG-0002", "book-b", "R2", "book-c", "R3", z2_transition=0),
+            bridge("BRG-0003", "book-a", "R1", "book-c", "R3", z2_transition=0),
+        ]
+        errors, ack = check_gluing(self.books, bridges, [gluing_obs()])
+        self.assertTrue(any("GLUING_CLASS_TRIVIAL_COBOUNDARY" in e for e in errors))
+        self.assertEqual(ack, [])
 
     def test_missing_edge_fails(self) -> None:
         errors, ack = check_gluing(self.books, self.bridges[:2], [gluing_obs()])
         self.assertTrue(any("MISSING_GLUING_WITNESS" in e for e in errors))
         self.assertEqual(ack, [])
+
+    def test_missing_transition_fails(self) -> None:
+        bridges = [
+            bridge("BRG-0001", "book-a", "R1", "book-b", "R2", z2_transition=None),
+            *self.bridges[1:],
+        ]
+        errors, _ = check_gluing(self.books, bridges, [gluing_obs()])
+        self.assertTrue(any("MISSING_Z2_TRANSITION" in e for e in errors))
 
     def test_two_book_gluing_fails(self) -> None:
         obs = gluing_obs()

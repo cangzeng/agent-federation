@@ -22,7 +22,7 @@ REQUIRED = {
     "evidence_url",
     "observed_at",
 }
-ALLOWED = REQUIRED
+ALLOWED = REQUIRED | {"z2_transition"}
 RELATIONS = {"ANCHOR", "CITATION", "DISPUTES", "WITNESSES"}
 
 
@@ -89,6 +89,8 @@ def check_bridges(book_records: list[dict[str, Any]], bridge_records: list[dict[
                 errors.append(f"{prefix}: bad {field}")
         if rec["relation"] not in RELATIONS:
             errors.append(f"{prefix}: bad relation")
+        if "z2_transition" in rec and (type(rec["z2_transition"]) is not int or rec["z2_transition"] not in (0, 1)):
+            errors.append(f"{prefix}: z2_transition must be integer 0 or 1")
         if not isinstance(rec["evidence_hash"], str) or not HEX64.match(rec["evidence_hash"]):
             errors.append(f"{prefix}: evidence_hash must be 64 lowercase hex chars")
         if not isinstance(rec["evidence_url"], str) or not HTTPS_URL.match(rec["evidence_url"]):

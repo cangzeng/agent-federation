@@ -1,6 +1,6 @@
 # qing-claims 参考册蓝图
 
-**状态：蓝图，不是已成立的实体册。** 本文件把附件中 `qing-claims` 自登记册的宪法、schema、检查器、阶段和治理边界写清；实体仓 `github.com/cangzeng/qing-claims` 尚未创建，母仓不把它伪造成已注册成员。
+**状态：参考蓝图 + 已落地实体册。** 本文件把附件中 `qing-claims` 自登记册的宪法、schema、检查器、阶段和治理边界写清；实体仓 `github.com/cangzeng/qing-claims` 已创建并登记于母仓 `data/books.jsonl`（owner key `ed25519:d5c82f5dedb7bf20b783fa5d1810cb1896686265815855ef3393f942678b0640`）。当前 43 条 genesis 簇级行（3 种子 + 40 系列簇），全部 `UNMEASURED`；外引回执 0 条。
 
 ## 1. 名称与位置
 
@@ -48,7 +48,7 @@
 | `receipt_lint.py`（vendor，钉 sha） | 回执形状 | 沿用 math-ledger 注毒集 |
 | `append_only_check.py` | git base..HEAD diff 零删除零改写 | 删行、改旧行哈希 |
 
-说明：本母仓当前的 `tools/` 是**联邦母仓**的检查器，不是 `qing-claims` 的上述五个检查器；这五个检查器尚未在新仓落地。表是施工规格，不是已完成声明。
+说明：本母仓的 `tools/` 是**联邦母仓**的检查器；`qing-claims` 的五个检查器已独立落在 `https://github.com/cangzeng/qing-claims/tools/`，含 18+ 注毒测试与远端回执校验（`receipt_lint.py --verify-remote` 抓取工件、校验 sha256 与行号出现）。上表保留为设计规格与验收口径。
 
 ## 5. 施工阶段
 
@@ -69,4 +69,4 @@
 - 延迟杆防的是“未来的我”被当下的我收买，防不了主权整体自欺。
 - 本方案全部构件在别处有原型（延迟杆＝同操作者杆换轴、窗口＝停机证书、genesis 声明抄 PR-C），但“自登记”作为完整制度没有先例样本。
 - 首个读数来自 owner 自己的语料；若一年后升级率≈100%（注册即终态），那是虚荣档案馆的确诊回执，整册撤下转 no-go 资产，不局部打补丁。
-- 本蓝图不宣称 `qing-claims` 已创建、已注册、已有回执或已有外部引用。当前这些全部为 0 / `UNMEASURED`。
+- 当前落地读数：实体仓已创建并登记；43 条 genesis 为簇级回填（不是 92+ 篇逐篇提炼），全部 `UNMEASURED`；外引回执 0 条，尚无外部引用事件；不宣称已有第三方验证。

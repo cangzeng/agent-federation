@@ -43,7 +43,12 @@
       "maxLength": 120
     },
     "relation": {
-      "enum": ["ANCHOR", "CITATION", "DISPUTES", "WITNESSES"]
+      "enum": [
+        "ANCHOR",
+        "CITATION",
+        "DISPUTES",
+        "WITNESSES"
+      ]
     },
     "evidence_hash": {
       "type": "string",
@@ -57,6 +62,14 @@
     "observed_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "z2_transition": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Explicit Z/2 Cech transition value for a pairwise gluing witness; required by gluing_check for triples."
     }
   }
 }

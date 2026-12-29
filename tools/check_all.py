@@ -14,6 +14,7 @@ from bridge_anchor_check import check_bridges  # noqa: E402
 from common import load_jsonl  # noqa: E402
 from court_ruling_check import check_rulings  # noqa: E402
 from court_seat_check import check_seats  # noqa: E402
+from court_shard_check import check_shards  # noqa: E402
 from federation_manifest_check import check_books  # noqa: E402
 from gluing_check import check_gluing  # noqa: E402
 from sybil_cluster_watch import find_clusters  # noqa: E402
@@ -42,6 +43,10 @@ def main() -> int:
     rulings, errs = load_jsonl(ROOT / "court" / "rulings.jsonl")
     errors.extend(errs)
     errors.extend(check_rulings(rulings))
+    config = json.loads((ROOT / "court" / "config.json").read_text(encoding="utf-8"))
+    shards, errs = load_jsonl(ROOT / "court" / "shards.jsonl")
+    errors.extend(errs)
+    errors.extend(check_shards(shards, config))
     sybil_warnings = find_clusters(books, bridges)
     if errors:
         for err in errors:
@@ -50,7 +55,7 @@ def main() -> int:
     print(
         "OK "
         f"books={len(books)} bridges={len(bridges)} obstructions={len(obstructions)} "
-        f"gluing_ack={len(acknowledged)} seats={len(seats)} rulings={len(rulings)} "
+        f"gluing_ack={len(acknowledged)} seats={len(seats)} shards={len(shards)} rulings={len(rulings)} "
         f"sybil_advisory={len(sybil_warnings)}"
     )
     return 0

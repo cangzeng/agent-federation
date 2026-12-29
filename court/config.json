@@ -1,1 +1,7 @@
-{"schema_version":"agent-federation-court/v0.1","status":"DORMANT","note":"No seats or thresholds activated. Layered registrars remain dormant; ratios are unvalidated and not hard-coded."}
+{
+  "schema_version": "agent-federation-court/v0.1",
+  "status": "DORMANT",
+  "routing_salt": "agent-federation-court-shard/v0.1",
+  "routing_modulus": 10000,
+  "note": "Layered registrars remain dormant; 100:7 is an unvalidated assumption and is not hard-coded. Routing salt/modulus may be amended explicitly."
+}

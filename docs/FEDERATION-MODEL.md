@@ -62,4 +62,4 @@
 
 ## 6. 本仓边界
 
-本仓实现母仓表面：成员册目录、桥/锚索引、障碍索引及形状/引用检查器。`qing-claims` 自登记册的完整蓝图见 `docs/QING-REFERENCE-BOOK.md`，模板见 `templates/qing-claims/`；本仓不创建该实体册，不替它签发任何回执，也不实现分层登记官法院。法院层、Sybil 检测、`gluing_check` 实现均在 backlog，未宣称完成。
+本仓实现母仓表面：成员册目录、桥/锚索引、障碍索引及形状/引用检查器。`qing-claims` 自登记册的参考蓝图见 `docs/QING-REFERENCE-BOOK.md`，实体仓 `github.com/cangzeng/qing-claims` 已独立创建并登记于 `data/books.jsonl`；母仓不承载其 claim 行，不替它签发回执。`gluing_check` 已实现三元组有限 Čech H¹(Z/2) 计算；Sybil 簇监视器为 advisory（`UNMEASURED`，不改状态/信用）；分层登记官法院保持 `DORMANT`，只有停机骨架、心跳/不漂白检查、确定性分片与招募标准，未激活任何席位或比例。

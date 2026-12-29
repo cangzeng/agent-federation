@@ -12,7 +12,7 @@ Each book owns its own rows, hash chain, keys, and governance. The hub can be ab
 
 ## Status
 
-**DRAFT v0.1 — 2026-12-29.** No member books are registered yet. All federation-level counts and rates are **UNMEASURED**. The first reference book (`qing-claims`) is a separate repository under this organization; its blueprint and templates are stored here, but this hub does not create or modify that book.
+**v0.1 — 2026-12-29.** One member book is registered: `qing-claims` (43 genesis rows, all `UNMEASURED`; self-owned separate repository). Bridges and obstructions are 0; federation-level rates remain **UNMEASURED**. The hub stores only book metadata, not claim rows.
 
 ## Repository map
 
@@ -21,11 +21,11 @@ Each book owns its own rows, hash chain, keys, and governance. The hub can be ab
 - `templates/qing-claims/` — copyable constitution, README and params template for that separate book.
 - `schema/qing-row.schema.json` — blueprint row schema for `qing-claims`; not validated or stored by this hub.
 - `schema/book.schema.json`, `schema/bridge.schema.json`, `schema/obstruction.schema.json` — hub data schemas.
-- `data/books.jsonl`, `data/bridges.jsonl`, `data/obstructions.jsonl` — append-only hub data (empty at v0.1).
-- `court/` — dormant layered-registrar scaffold: `seats.jsonl`, `rulings.jsonl`, `shards.jsonl`; no ratio or threshold is active.
-- `tools/gluing_check.py` — structural witness check for three-book gluing obstructions (not a mathematical Čech cohomology implementation).
+- `data/books.jsonl`, `data/bridges.jsonl`, `data/obstructions.jsonl` — append-only hub data (`books=1`, bridges/obstructions empty at v0.1).
+- `court/` — dormant layered-registrar track: `config.json`, `shards.jsonl` (deterministic routing), `seats.jsonl`, `rulings.jsonl`, `RECRUITMENT.md`; no ratio or threshold is active.
+- `tools/gluing_check.py` — finite Čech H¹(Z/2) computation on a triple cover: explicit `z2_transition` on three pairwise bridges, checks the 2-coboundary is nonzero; trivial cocycles are rejected.
 - `tools/sybil_cluster_watch.py` — advisory, `UNMEASURED` cluster heuristic; never changes book status or credit.
-- `tools/court_seat_check.py`, `tools/court_ruling_check.py` — dormant seat heartbeat and cross-layer non-laundering checks.
+- `tools/court_seat_check.py`, `tools/court_ruling_check.py`, `tools/court_shard_check.py` — dormant seat heartbeat, cross-layer non-laundering, and deterministic shard-route checks.
 - `tools/`, `tests/` — shape/reference checkers and poison tests.
 
 ## What this is not
@@ -51,7 +51,7 @@ A book record (`schema/book.schema.json`):
 {"schema_version":"agent-federation-book/v0.1","book_id":"example-book","owner_key":"ed25519:0000000000000000000000000000000000000000000000000000000000000000","repo_url":"https://github.com/cangzeng/qing-claims","governance":{"mode":"SELF_REGISTRATION","constitution_url":"https://github.com/cangzeng/qing-claims/blob/main/CONSTITUTION.md"},"status":"ACTIVE","registered_at":"2026-12-29T00:00:00Z"}
 ```
 
-A bridge record (`schema/bridge.schema.json`) links a row in one registered book to a row in another registered book. `relation` is one of `ANCHOR`, `CITATION`, `DISPUTES`, `WITNESSES`. Only `ANCHOR` edges are checked for directed cycles: a book may discuss another book without turning the anchor graph into a loop.
+A bridge record (`schema/bridge.schema.json`) links a row in one registered book to a row in another registered book. `relation` is one of `ANCHOR`, `CITATION`, `DISPUTES`, `WITNESSES`. Only `ANCHOR` edges are checked for directed cycles: a book may discuss another book without turning the anchor graph into a loop. Optional integer `z2_transition` ∈ {0,1} carries the explicit Z/2 Čech transition for gluing witnesses; it is required for every edge of a `GLUING_OBSTRUCTION` triple.
 
 An obstruction record (`schema/obstruction.schema.json`) names two or three registered books, their rows, a `witness_hash`, and a `witness_url`. It carries `status: "REGISTERED"` and has no resolution field.
 
