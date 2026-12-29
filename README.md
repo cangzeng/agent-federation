@@ -22,6 +22,10 @@ Each book owns its own rows, hash chain, keys, and governance. The hub can be ab
 - `schema/qing-row.schema.json` — blueprint row schema for `qing-claims`; not validated or stored by this hub.
 - `schema/book.schema.json`, `schema/bridge.schema.json`, `schema/obstruction.schema.json` — hub data schemas.
 - `data/books.jsonl`, `data/bridges.jsonl`, `data/obstructions.jsonl` — append-only hub data (empty at v0.1).
+- `court/` — dormant layered-registrar scaffold: `seats.jsonl`, `rulings.jsonl`, `shards.jsonl`; no ratio or threshold is active.
+- `tools/gluing_check.py` — structural witness check for three-book gluing obstructions (not a mathematical Čech cohomology implementation).
+- `tools/sybil_cluster_watch.py` — advisory, `UNMEASURED` cluster heuristic; never changes book status or credit.
+- `tools/court_seat_check.py`, `tools/court_ruling_check.py` — dormant seat heartbeat and cross-layer non-laundering checks.
 - `tools/`, `tests/` — shape/reference checkers and poison tests.
 
 ## What this is not

@@ -12,8 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bridge_anchor_check import check_bridges  # noqa: E402
 from common import load_jsonl  # noqa: E402
+from court_ruling_check import check_rulings  # noqa: E402
+from court_seat_check import check_seats  # noqa: E402
 from federation_manifest_check import check_books  # noqa: E402
-from obstruction_check import check_obstructions  # noqa: E402
+from gluing_check import check_gluing  # noqa: E402
+from sybil_cluster_watch import find_clusters  # noqa: E402
 
 
 def main() -> int:
@@ -31,14 +34,24 @@ def main() -> int:
     errors.extend(check_bridges(books, bridges))
     obstructions, errs = load_jsonl(ROOT / "data" / "obstructions.jsonl")
     errors.extend(errs)
-    errors.extend(check_obstructions(books, obstructions))
+    gluing_errors, acknowledged = check_gluing(books, bridges, obstructions)
+    errors.extend(gluing_errors)
+    seats, errs = load_jsonl(ROOT / "court" / "seats.jsonl")
+    errors.extend(errs)
+    errors.extend(check_seats(seats))
+    rulings, errs = load_jsonl(ROOT / "court" / "rulings.jsonl")
+    errors.extend(errs)
+    errors.extend(check_rulings(rulings))
+    sybil_warnings = find_clusters(books, bridges)
     if errors:
         for err in errors:
             print(f"FAIL {err}")
         return 1
     print(
         "OK "
-        f"books={len(books)} bridges={len(bridges)} obstructions={len(obstructions)}"
+        f"books={len(books)} bridges={len(bridges)} obstructions={len(obstructions)} "
+        f"gluing_ack={len(acknowledged)} seats={len(seats)} rulings={len(rulings)} "
+        f"sybil_advisory={len(sybil_warnings)}"
     )
     return 0
 
